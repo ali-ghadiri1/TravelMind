@@ -40,8 +40,10 @@ The UI resets with **New trip**. The CLI keeps an in-memory database for the ses
 
 ## Evidence and presentation
 
+On 29 December 2026, the final AvalAI evaluation passed **70/70 scenarios across 89 turns** (TM 20/20, GX 20/20, RB 30/30). The previous live run passed 67/70. A local scope check fixed one failure. Two previously valid answers matched the text grader after their wording changed. These runs use fixed weather fixtures and development scenarios.
+
 - [Case decisions](docs/case-decisions.md) contains all 20 core cases with user inputs, acceptance checks, recorded tool calls, replies, findings and decisions before and after revision.
-- [Engineering review](docs/handoff.md) follows one request through the code and distinguishes historical results from the current offline checks.
+- [Engineering review](docs/handoff.md) follows one request through the code and compares the live runs, offline replay and local tests. It includes a 70-case ledger, tool events and limitations.
 - [Robustness comparison](docs/robustness-comparison.md) describes the two live robustness runs and manual conflict checks.
 - [Semantic evaluation](docs/semantic-judge.md) explains the optional judge. Earlier review notes document the builds under test at the time.
 
