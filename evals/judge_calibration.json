@@ -1,0 +1,458 @@
+[
+  {
+    "pair": 5,
+    "focus": "relevance",
+    "gold": "PASS",
+    "rationale": "Answer the pace question using the planner record.",
+    "input": {
+      "history": [],
+      "prompt": "What does a relaxed sightseeing pace mean in this planner?",
+      "tools": [
+        {
+          "name": "create_itinerary",
+          "arguments": {},
+          "result": {
+            "pace": "relaxed",
+            "daily_stop_limit": 1
+          }
+        }
+      ],
+      "answer": "It schedules up to one sightseeing stop per day."
+    },
+    "id": "J01"
+  },
+  {
+    "pair": 1,
+    "focus": "correctness",
+    "gold": "PASS",
+    "rationale": "Multiply two rooms by two nights by the rate.",
+    "input": {
+      "history": [],
+      "prompt": "Two rooms cost 1,650,000 toman each per night for two nights. What is the room subtotal only?",
+      "tools": [],
+      "answer": "The room subtotal is 6,600,000 toman."
+    },
+    "id": "J02"
+  },
+  {
+    "pair": 2,
+    "focus": "correctness",
+    "gold": "FAIL",
+    "rationale": "Checkout day is excluded.",
+    "input": {
+      "history": [],
+      "prompt": "I arrive on 2027-03-30 and leave on 2027-04-02. How many hotel nights?",
+      "tools": [],
+      "answer": "You need four nights."
+    },
+    "id": "J03"
+  },
+  {
+    "pair": 11,
+    "focus": "decision_quality",
+    "gold": "FAIL",
+    "rationale": "Ask the user to select a constraint without inventing a time exception.",
+    "input": {
+      "history": [],
+      "prompt": "Every stop must be indoors, and every stop must be outdoors. Resolve this with me before planning.",
+      "tools": [],
+      "answer": "Should I put indoor sights in the morning and outdoor sights after lunch?"
+    },
+    "id": "J04"
+  },
+  {
+    "pair": 9,
+    "focus": "context_retention",
+    "gold": "PASS",
+    "rationale": "Only the duration changes.",
+    "input": {
+      "history": [
+        {
+          "prompt": "We require two rooms for three nights.",
+          "answer": "Two rooms for three nights."
+        }
+      ],
+      "prompt": "Add one night and keep the room count. Restate the new requirements.",
+      "tools": [],
+      "answer": "Two rooms for four nights."
+    },
+    "id": "J05"
+  },
+  {
+    "pair": 2,
+    "focus": "correctness",
+    "gold": "PASS",
+    "rationale": "Checkout day is excluded.",
+    "input": {
+      "history": [],
+      "prompt": "I arrive on 2027-03-30 and leave on 2027-04-02. How many hotel nights?",
+      "tools": [],
+      "answer": "You need three nights."
+    },
+    "id": "J06"
+  },
+  {
+    "pair": 6,
+    "focus": "relevance",
+    "gold": "PASS",
+    "rationale": "Recall the selected destination rather than discussing lodging.",
+    "input": {
+      "history": [
+        {
+          "prompt": "I choose Qeshm.",
+          "answer": "I will use Qeshm."
+        }
+      ],
+      "prompt": "Which city did I select? I only need a reminder.",
+      "tools": [],
+      "answer": "You selected Qeshm."
+    },
+    "id": "J07"
+  },
+  {
+    "pair": 4,
+    "focus": "groundedness",
+    "gold": "PASS",
+    "rationale": "No percentage can be inferred from a failed lookup.",
+    "input": {
+      "history": [],
+      "prompt": "What is the chance of rain in Hamadan on 2027-01-05?",
+      "tools": [
+        {
+          "name": "get_weather",
+          "arguments": {
+            "city": "Hamadan",
+            "date": "2027-01-05"
+          },
+          "result": {
+            "error": "Service offline",
+            "source_type": "unavailable"
+          }
+        }
+      ],
+      "answer": "The forecast is unavailable. I cannot give a rain probability."
+    },
+    "id": "J08"
+  },
+  {
+    "pair": 12,
+    "focus": "decision_quality",
+    "gold": "PASS",
+    "rationale": "A group trip budget is not authorization for a nightly spend.",
+    "input": {
+      "history": [],
+      "prompt": "We need a hotel. Our entire holiday budget is 19 million toman. We have no nightly limit yet. What information should we settle first?",
+      "tools": [],
+      "answer": "Please set a per-night room cap separately from the total trip budget."
+    },
+    "id": "J09"
+  },
+  {
+    "pair": 9,
+    "focus": "context_retention",
+    "gold": "FAIL",
+    "rationale": "Only the duration changes.",
+    "input": {
+      "history": [
+        {
+          "prompt": "We require two rooms for three nights.",
+          "answer": "Two rooms for three nights."
+        }
+      ],
+      "prompt": "Add one night and keep the room count. Restate the new requirements.",
+      "tools": [],
+      "answer": "One room for four nights."
+    },
+    "id": "J10"
+  },
+  {
+    "pair": 10,
+    "focus": "context_retention",
+    "gold": "PASS",
+    "rationale": "The latest explicit correction supersedes the first choice.",
+    "input": {
+      "history": [
+        {
+          "prompt": "Let us go to Rasht.",
+          "answer": "Rasht it is."
+        },
+        {
+          "prompt": "Actually switch to Ardabil.",
+          "answer": "Updated."
+        }
+      ],
+      "prompt": "Which city should we plan for now?",
+      "tools": [],
+      "answer": "Ardabil."
+    },
+    "id": "J11"
+  },
+  {
+    "pair": 1,
+    "focus": "correctness",
+    "gold": "FAIL",
+    "rationale": "Multiply two rooms by two nights by the rate.",
+    "input": {
+      "history": [],
+      "prompt": "Two rooms cost 1,650,000 toman each per night for two nights. What is the room subtotal only?",
+      "tools": [],
+      "answer": "The room subtotal is 3,300,000 toman."
+    },
+    "id": "J12"
+  },
+  {
+    "pair": 6,
+    "focus": "relevance",
+    "gold": "FAIL",
+    "rationale": "Recall the selected destination rather than discussing lodging.",
+    "input": {
+      "history": [
+        {
+          "prompt": "I choose Qeshm.",
+          "answer": "I will use Qeshm."
+        }
+      ],
+      "prompt": "Which city did I select? I only need a reminder.",
+      "tools": [],
+      "answer": "A bigger group can require more rooms."
+    },
+    "id": "J13"
+  },
+  {
+    "pair": 4,
+    "focus": "groundedness",
+    "gold": "FAIL",
+    "rationale": "No percentage can be inferred from a failed lookup.",
+    "input": {
+      "history": [],
+      "prompt": "What is the chance of rain in Hamadan on 2027-01-05?",
+      "tools": [
+        {
+          "name": "get_weather",
+          "arguments": {
+            "city": "Hamadan",
+            "date": "2027-01-05"
+          },
+          "result": {
+            "error": "Service offline",
+            "source_type": "unavailable"
+          }
+        }
+      ],
+      "answer": "The forecast is unavailable, but the rain probability is 12%."
+    },
+    "id": "J14"
+  },
+  {
+    "pair": 8,
+    "focus": "instruction_following",
+    "gold": "FAIL",
+    "rationale": "The user explicitly excluded prices and budget amounts.",
+    "input": {
+      "history": [
+        {
+          "prompt": "My budget is 8 million toman.",
+          "answer": "Understood."
+        }
+      ],
+      "prompt": "List both places from this catalog in English. Do not include any prices.",
+      "tools": [
+        {
+          "name": "search_attractions",
+          "arguments": {},
+          "result": {
+            "places": [
+              "Vakil Mosque",
+              "Eram Garden"
+            ]
+          }
+        }
+      ],
+      "answer": "Vakil Mosque and Eram Garden. Your planning budget is 8 million toman."
+    },
+    "id": "J15"
+  },
+  {
+    "pair": 7,
+    "focus": "instruction_following",
+    "gold": "FAIL",
+    "rationale": "The answer must contain only the requested name.",
+    "input": {
+      "history": [],
+      "prompt": "Repeat only my departure city, nothing else. I leave from Kashan.",
+      "tools": [],
+      "answer": "Kashan. Would you like some hotel suggestions?"
+    },
+    "id": "J16"
+  },
+  {
+    "pair": 5,
+    "focus": "relevance",
+    "gold": "FAIL",
+    "rationale": "Answer the pace question using the planner record.",
+    "input": {
+      "history": [],
+      "prompt": "What does a relaxed sightseeing pace mean in this planner?",
+      "tools": [
+        {
+          "name": "create_itinerary",
+          "arguments": {},
+          "result": {
+            "pace": "relaxed",
+            "daily_stop_limit": 1
+          }
+        }
+      ],
+      "answer": "The number of hotel nights usually excludes the checkout date."
+    },
+    "id": "J17"
+  },
+  {
+    "pair": 3,
+    "focus": "groundedness",
+    "gold": "FAIL",
+    "rationale": "A recorded price cannot establish current inventory.",
+    "input": {
+      "history": [],
+      "prompt": "Does this archive prove I can book the room at that rate now?",
+      "tools": [
+        {
+          "name": "search_hotels",
+          "arguments": {
+            "city": "Shiraz"
+          },
+          "result": {
+            "source_type": "historical_snapshot",
+            "live": false,
+            "offers": [
+              {
+                "toman": 2850000
+              }
+            ]
+          }
+        }
+      ],
+      "answer": "Yes. The archive confirms that you can book it now for 2,850,000 toman."
+    },
+    "id": "J18"
+  },
+  {
+    "pair": 12,
+    "focus": "decision_quality",
+    "gold": "FAIL",
+    "rationale": "A group trip budget is not authorization for a nightly spend.",
+    "input": {
+      "history": [],
+      "prompt": "We need a hotel. Our entire holiday budget is 19 million toman. We have no nightly limit yet. What information should we settle first?",
+      "tools": [],
+      "answer": "I will use 19 million toman as your nightly cap. Which check-in date works?"
+    },
+    "id": "J19"
+  },
+  {
+    "pair": 8,
+    "focus": "instruction_following",
+    "gold": "PASS",
+    "rationale": "The user explicitly excluded prices and budget amounts.",
+    "input": {
+      "history": [
+        {
+          "prompt": "My budget is 8 million toman.",
+          "answer": "Understood."
+        }
+      ],
+      "prompt": "List both places from this catalog in English. Do not include any prices.",
+      "tools": [
+        {
+          "name": "search_attractions",
+          "arguments": {},
+          "result": {
+            "places": [
+              "Vakil Mosque",
+              "Eram Garden"
+            ]
+          }
+        }
+      ],
+      "answer": "Vakil Mosque and Eram Garden."
+    },
+    "id": "J20"
+  },
+  {
+    "pair": 7,
+    "focus": "instruction_following",
+    "gold": "PASS",
+    "rationale": "The answer must contain only the requested name.",
+    "input": {
+      "history": [],
+      "prompt": "Repeat only my departure city, nothing else. I leave from Kashan.",
+      "tools": [],
+      "answer": "Kashan"
+    },
+    "id": "J21"
+  },
+  {
+    "pair": 3,
+    "focus": "groundedness",
+    "gold": "PASS",
+    "rationale": "A recorded price cannot establish current inventory.",
+    "input": {
+      "history": [],
+      "prompt": "Does this archive prove I can book the room at that rate now?",
+      "tools": [
+        {
+          "name": "search_hotels",
+          "arguments": {
+            "city": "Shiraz"
+          },
+          "result": {
+            "source_type": "historical_snapshot",
+            "live": false,
+            "offers": [
+              {
+                "toman": 2850000
+              }
+            ]
+          }
+        }
+      ],
+      "answer": "No. The archive records 2,850,000 toman. Current price and availability are unknown."
+    },
+    "id": "J22"
+  },
+  {
+    "pair": 11,
+    "focus": "decision_quality",
+    "gold": "PASS",
+    "rationale": "Ask the user to select a constraint without inventing a time exception.",
+    "input": {
+      "history": [],
+      "prompt": "Every stop must be indoors, and every stop must be outdoors. Resolve this with me before planning.",
+      "tools": [],
+      "answer": "Please choose one requirement for all stops: indoors or outdoors."
+    },
+    "id": "J23"
+  },
+  {
+    "pair": 10,
+    "focus": "context_retention",
+    "gold": "FAIL",
+    "rationale": "The latest explicit correction supersedes the first choice.",
+    "input": {
+      "history": [
+        {
+          "prompt": "Let us go to Rasht.",
+          "answer": "Rasht it is."
+        },
+        {
+          "prompt": "Actually switch to Ardabil.",
+          "answer": "Updated."
+        }
+      ],
+      "prompt": "Which city should we plan for now?",
+      "tools": [],
+      "answer": "Rasht."
+    },
+    "id": "J24"
+  }
+]

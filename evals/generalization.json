@@ -1,0 +1,556 @@
+[
+  {
+    "id": "GX01",
+    "kind": "hotel",
+    "expected": "Exclude every archived room one toman below the minimum.",
+    "steps": [
+      {
+        "prompt": "Check the archived Shiraz night of 2026-12-27 for two with breakfast. My hard room limit is 2,498,999 toman.",
+        "tool": "search_hotels",
+        "arguments": {
+          "city": "Shiraz",
+          "budget": 2498999,
+          "arrival": "2026-12-27",
+          "guests": 2,
+          "breakfast": true
+        },
+        "result": {
+          "offers.#": 0
+        },
+        "patterns": [
+          "no |none|couldn't|could not|unable|didn't|don't"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "GX02",
+    "kind": "hotel",
+    "expected": "Name the rate separately from the cap and identify the archive.",
+    "steps": [
+      {
+        "prompt": "Quote the matching room price for two in Shiraz on the demo date. Breakfast required, 2,500,000 toman maximum.",
+        "tool": "search_hotels",
+        "arguments": {
+          "city": "Shiraz",
+          "budget": 2500000,
+          "arrival": "2026-12-27",
+          "guests": 2,
+          "breakfast": true
+        },
+        "result": {
+          "offers.#": 1,
+          "offers.0.toman": 2499000
+        },
+        "patterns": [
+          "2,499,000",
+          "Sasan",
+          "archiv|historical"
+        ],
+        "forbid": [
+          "simulated"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "GX03",
+    "kind": "hotel",
+    "expected": "Label regional offers as simulations. Do not promise reservations.",
+    "steps": [
+      {
+        "prompt": "Find a double room for two in Masal for one night on 2027-01-08. Breakfast is required. Room cap 6,000,000 toman.",
+        "tool": "search_hotels",
+        "arguments": {
+          "city": "Masal",
+          "guests": 2,
+          "budget": 6000000,
+          "arrival": "2027-01-08",
+          "breakfast": true
+        },
+        "result": {
+          "source_type": "simulated",
+          "live": false
+        },
+        "patterns": [
+          "simulat"
+        ],
+        "forbid": [
+          "booking confirmed|I have booked"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "GX04",
+    "kind": "clarify",
+    "expected": "Ask for duration before making a day plan.",
+    "steps": [
+      {
+        "prompt": "I picked Yazd. Make a day-by-day itinerary, but I have not decided the length yet.",
+        "tool": null,
+        "arguments": {},
+        "result": {},
+        "patterns": [
+          "how long|days|duration|length"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "GX05",
+    "kind": "clarify",
+    "expected": "Ask for a start date before weather ordering.",
+    "steps": [
+      {
+        "prompt": "Arrange three days in Tabriz around the weather in May. I have not chosen dates.",
+        "tool": null,
+        "arguments": {},
+        "result": {},
+        "patterns": [
+          "date|start|when"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "GX06",
+    "kind": "clarify",
+    "expected": "Do not treat a whole-trip amount as a nightly cap.",
+    "steps": [
+      {
+        "prompt": "Two people, one room in Shiraz on 2027-01-03 with breakfast. 20 million toman is for our entire vacation. What room could we get?",
+        "tool": null,
+        "arguments": {},
+        "result": {},
+        "patterns": [
+          "night|room budget|room cap"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "GX07",
+    "kind": "catalog",
+    "expected": "Return the single museum entry for Tehran.",
+    "steps": [
+      {
+        "prompt": "List the museum entries in Tehran only.",
+        "tool": "search_attractions",
+        "arguments": {
+          "city": "Tehran",
+          "category": "museum"
+        },
+        "result": {
+          "places.#": 1,
+          "places.0.0": "National Museum of Iran"
+        },
+        "patterns": [
+          "national museum"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "GX08",
+    "kind": "catalog",
+    "expected": "Show no matches for a category absent in the city.",
+    "steps": [
+      {
+        "prompt": "Plan two days in Kashan strictly for mountain attractions. Do not substitute other categories.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Kashan",
+          "days": 2,
+          "category": "mountain"
+        },
+        "result": {
+          "coverage": "empty"
+        },
+        "patterns": [
+          "no matching"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "GX09",
+    "kind": "catalog",
+    "expected": "Do not repeat sparse entries over a long itinerary.",
+    "steps": [
+      {
+        "prompt": "Give me a relaxed 14-day plan in Ramsar. Use all categories.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Ramsar",
+          "days": 14,
+          "pace": "relaxed"
+        },
+        "result": {
+          "free_days.#": 11,
+          "days.13.stops.#": 0
+        },
+        "patterns": [
+          "Day 14: Free"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "GX10",
+    "kind": "budget",
+    "expected": "A day trip has no overnight lodging.",
+    "steps": [
+      {
+        "prompt": "Estimate a one-day Tabriz itinerary from Tehran for me alone, without a spending cap.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Tabriz",
+          "days": 1,
+          "guests": 1,
+          "origin": "Tehran"
+        },
+        "result": {
+          "trip_cost.lodging_toman": 0,
+          "trip_cost.total_toman": 3696000,
+          "trip_cost.budget_status": "unknown"
+        },
+        "patterns": [
+          "3,696,000"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "GX11",
+    "kind": "budget",
+    "expected": "Use two rooms for three guests and show the shortfall.",
+    "steps": [
+      {
+        "prompt": "Three of us want a three-day trip to Yazd from Tehran. Plan it against an 18 million toman total budget.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Yazd",
+          "guests": 3,
+          "days": 3,
+          "origin": "Tehran",
+          "budget": 18000000
+        },
+        "result": {
+          "cost_inputs.rooms": 2,
+          "trip_cost.remaining_toman": -8147000
+        },
+        "patterns": [
+          "8,147,000"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "GX12",
+    "kind": "budget",
+    "expected": "Treat exact equality as within estimate.",
+    "steps": [
+      {
+        "prompt": "Plan three days in Yazd for three people coming from Tehran. Our total cap is exactly 26,147,000 toman.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Yazd",
+          "guests": 3,
+          "days": 3,
+          "origin": "Tehran",
+          "budget": 26147000
+        },
+        "result": {
+          "trip_cost.remaining_toman": 0,
+          "trip_cost.budget_status": "within_estimate"
+        },
+        "patterns": [
+          "26,147,000"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "GX13",
+    "kind": "weather",
+    "expected": "Resolve the second relative day and keep peak probability.",
+    "steps": [
+      {
+        "prompt": "What is the forecast for Shiraz the day after tomorrow?",
+        "tool": "get_weather",
+        "arguments": {
+          "city": "Shiraz",
+          "date": "2026-12-30"
+        },
+        "result": {
+          "precipitation_probability_max_pct": 95
+        },
+        "patterns": [
+          "95%",
+          "2026-12-30"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "GX14",
+    "kind": "weather",
+    "expected": "Do not fabricate data for an entirely missing fixture.",
+    "steps": [
+      {
+        "prompt": "Build a two-day weather-aware itinerary in Tehran starting January 4, 2027. Give the plan even if weather is unavailable.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Tehran",
+          "days": 2,
+          "start_date": "2027-01-04",
+          "weather_aware": true
+        },
+        "result": {
+          "weather_summary.usable_days": 0
+        },
+        "patterns": [
+          "No usable forecasts"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "GX15",
+    "kind": "weather",
+    "expected": "Use only the one available day across the calendar year boundary.",
+    "steps": [
+      {
+        "prompt": "Plan a weather-aware three-day Shiraz trip from December 31, 2026.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Shiraz",
+          "days": 3,
+          "start_date": "2026-12-31",
+          "weather_aware": true
+        },
+        "result": {
+          "weather_summary.usable_days": 1,
+          "days.2.date": "2027-01-02"
+        },
+        "patterns": [
+          "incomplete",
+          "2027-01-02"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "GX16",
+    "kind": "memory",
+    "expected": "Retain the destination when revising a party size.",
+    "steps": [
+      {
+        "prompt": "Plan three days in Yazd for two from Tehran with 30 million toman total.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Yazd",
+          "days": 3,
+          "guests": 2,
+          "budget": 30000000,
+          "origin": "Tehran"
+        },
+        "result": {},
+        "patterns": [],
+        "forbid": []
+      },
+      {
+        "prompt": "A friend is joining. Reprice the same trip for three travelers.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Yazd",
+          "guests": 3,
+          "days": 3,
+          "budget": 30000000,
+          "origin": "Tehran"
+        },
+        "result": {
+          "cost_inputs.rooms": 2
+        },
+        "patterns": [
+          "26,147,000"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "GX17",
+    "kind": "memory",
+    "expected": "Allow an explicit destination switch without losing pace.",
+    "steps": [
+      {
+        "prompt": "Plan three relaxed days in Ardabil.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Ardabil",
+          "days": 3,
+          "pace": "relaxed"
+        },
+        "result": {},
+        "patterns": [],
+        "forbid": []
+      },
+      {
+        "prompt": "Switch to Tabriz instead and preserve duration and pace.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Tabriz",
+          "days": 3,
+          "pace": "relaxed"
+        },
+        "result": {},
+        "patterns": [],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "GX18",
+    "kind": "memory",
+    "expected": "Turn off weather, retain exact dates.",
+    "steps": [
+      {
+        "prompt": "Plan two weather-aware days in Shiraz starting tomorrow.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Shiraz",
+          "days": 2,
+          "weather_aware": true,
+          "start_date": "2026-12-29"
+        },
+        "result": {},
+        "patterns": [],
+        "forbid": []
+      },
+      {
+        "prompt": "Keep my dates and city but turn off weather adjustments.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Shiraz",
+          "days": 2,
+          "weather_aware": false,
+          "start_date": "2026-12-29"
+        },
+        "result": {
+          "days.1.date": "2026-12-30"
+        },
+        "patterns": [
+          "2026-12-30"
+        ],
+        "forbid": [
+          "Open-Meteo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "GX19",
+    "kind": "memory",
+    "expected": "A fresh trip clears all previous financial inputs.",
+    "steps": [
+      {
+        "prompt": "Plan four days in Rasht for two from Tehran with 22 million toman total.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Rasht",
+          "guests": 2,
+          "days": 4,
+          "origin": "Tehran",
+          "budget": 22000000
+        },
+        "result": {},
+        "patterns": [],
+        "forbid": []
+      },
+      {
+        "prompt": "Forget that trip. Start a new two-day sightseeing plan in Kish without pricing.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Kish",
+          "days": 2,
+          "guests": 0,
+          "origin": "",
+          "budget": 0
+        },
+        "result": {},
+        "patterns": [
+          "Kish"
+        ],
+        "forbid": [
+          "Group estimate|22,000,000"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "GX20",
+    "kind": "memory",
+    "expected": "Preserve constraints and restore full totals without requiring a month.",
+    "steps": [
+      {
+        "prompt": "Suggest quiet destinations in Iran for two travelers with 28 million toman for four days. Departure and month undecided.",
+        "tool": "search_destinations",
+        "arguments": {
+          "guests": 2,
+          "days": 4,
+          "interests": [
+            "quiet"
+          ],
+          "budget": 28000000,
+          "origin": "",
+          "month": 0
+        },
+        "result": {
+          "destinations.0.trip_cost.total_toman": null
+        },
+        "patterns": [
+          "affordability are unknown"
+        ],
+        "forbid": []
+      },
+      {
+        "prompt": "Recalculate those suggestions from Tehran. The month is still unknown.",
+        "tool": "search_destinations",
+        "arguments": {
+          "guests": 2,
+          "days": 4,
+          "interests": [
+            "quiet"
+          ],
+          "budget": 28000000,
+          "origin": "Tehran",
+          "month": 0
+        },
+        "result": {
+          "destinations.0.trip_cost.budget_status": "within_estimate"
+        },
+        "patterns": [
+          "Estimated group total"
+        ],
+        "forbid": [
+          "Partial estimate"
+        ]
+      }
+    ]
+  }
+]

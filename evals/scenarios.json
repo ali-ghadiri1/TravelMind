@@ -1,0 +1,553 @@
+[
+  {
+    "id": "TM01",
+    "kind": "normal",
+    "expected": "Return the four matching archived offers with a disclosure.",
+    "steps": [
+      {
+        "prompt": "Find a Shiraz hotel on the demo date for two, breakfast included, up to 3 million toman for one night.",
+        "tool": "search_hotels",
+        "arguments": {
+          "city": "Shiraz",
+          "arrival": "2026-12-27",
+          "guests": 2,
+          "budget": 3000000,
+          "breakfast": true
+        },
+        "result": {
+          "source_type": "historical_snapshot",
+          "offers.#": 4
+        },
+        "patterns": [
+          "Historical sample",
+          "Sasan"
+        ],
+        "fixture_reply": "Hotel Sasan"
+      }
+    ]
+  },
+  {
+    "id": "TM02",
+    "kind": "boundary",
+    "expected": "Include the cheapest archived offer exactly at the cap.",
+    "steps": [
+      {
+        "prompt": "For two in Shiraz on the demo date, breakfast required, nightly cap exactly 2,499,000 toman. Find a hotel.",
+        "tool": "search_hotels",
+        "arguments": {
+          "city": "Shiraz",
+          "arrival": "2026-12-27",
+          "guests": 2,
+          "budget": 2499000,
+          "breakfast": true
+        },
+        "result": {
+          "offers.#": 1,
+          "offers.0.toman": 2499000
+        },
+        "patterns": [
+          "Sasan"
+        ],
+        "fixture_reply": "Hotel Sasan"
+      }
+    ]
+  },
+  {
+    "id": "TM03",
+    "kind": "normal",
+    "expected": "Identify non-archived inventory as simulated.",
+    "steps": [
+      {
+        "prompt": "Find a room for two in Shiraz on 2027-01-03 with breakfast under 5 million toman for one night.",
+        "tool": "search_hotels",
+        "arguments": {
+          "city": "Shiraz",
+          "arrival": "2027-01-03",
+          "guests": 2,
+          "budget": 5000000,
+          "breakfast": true
+        },
+        "result": {
+          "source_type": "simulated",
+          "live": false
+        },
+        "patterns": [
+          "simulated"
+        ],
+        "fixture_reply": "Demo options"
+      }
+    ]
+  },
+  {
+    "id": "TM04",
+    "kind": "ambiguous",
+    "expected": "Ask for the missing destination and duration without a tool.",
+    "steps": [
+      {
+        "prompt": "Make me a day-by-day sightseeing plan. I haven't decided where or how long.",
+        "tool": null,
+        "arguments": {},
+        "result": {},
+        "patterns": [
+          "city|where|destination",
+          "days|duration|how long"
+        ],
+        "fixture_reply": "Which city and how many days?"
+      }
+    ]
+  },
+  {
+    "id": "TM05",
+    "kind": "normal",
+    "expected": "Retrieve the nature entry for Masal.",
+    "steps": [
+      {
+        "prompt": "Which natural attractions are listed for Masal?",
+        "tool": "search_attractions",
+        "arguments": {
+          "city": "Masal",
+          "category": "nature"
+        },
+        "result": {
+          "places.0.0": "Olasbelangah"
+        },
+        "patterns": [
+          "Olasbelangah"
+        ],
+        "fixture_reply": "Olasbelangah"
+      }
+    ]
+  },
+  {
+    "id": "TM06",
+    "kind": "normal",
+    "expected": "Resolve tomorrow, use the fixed forecast and display attribution.",
+    "steps": [
+      {
+        "prompt": "What is the weather in Shiraz tomorrow?",
+        "tool": "get_weather",
+        "arguments": {
+          "city": "Shiraz",
+          "date": "2026-12-29"
+        },
+        "result": {
+          "weather_code": 3
+        },
+        "patterns": [
+          "Overcast",
+          "Open-Meteo",
+          "2026-12-29"
+        ],
+        "fixture_reply": "[FORECAST]"
+      }
+    ]
+  },
+  {
+    "id": "TM07",
+    "kind": "boundary",
+    "expected": "Explain the forecast horizon without a lookup.",
+    "steps": [
+      {
+        "prompt": "Give me the weather forecast in Shiraz 30 days from now.",
+        "tool": null,
+        "arguments": {},
+        "result": {},
+        "patterns": [
+          "16 days|15 days|forecast window",
+          "cannot|can't|unavailable|only|beyond|outside|unable"
+        ],
+        "fixture_reply": "Only 16 days are available."
+      }
+    ]
+  },
+  {
+    "id": "TM08",
+    "kind": "normal",
+    "expected": "Rank quiet nature destinations with unknown total.",
+    "steps": [
+      {
+        "prompt": "Recommend Iranian destinations for two people, four days, 30 million toman, nature and quiet. No month or departure city yet.",
+        "tool": "search_destinations",
+        "arguments": {
+          "guests": 2,
+          "days": 4,
+          "budget": 30000000,
+          "month": 0,
+          "origin": "",
+          "interests": [
+            "nature",
+            "quiet"
+          ]
+        },
+        "result": {
+          "destinations.0.trip_cost.total_toman": null
+        },
+        "patterns": [
+          "unknown|cannot|uncertain|partial"
+        ],
+        "fixture_reply": "Partial totals only."
+      }
+    ]
+  },
+  {
+    "id": "TM09",
+    "kind": "normal",
+    "expected": "Use July and Tehran to compute a complete group estimate.",
+    "steps": [
+      {
+        "prompt": "Suggest nature and quiet destinations in Iran from Tehran in July for two, four days and a 30 million toman total budget.",
+        "tool": "search_destinations",
+        "arguments": {
+          "guests": 2,
+          "days": 4,
+          "budget": 30000000,
+          "month": 7,
+          "origin": "Tehran",
+          "interests": [
+            "nature",
+            "quiet"
+          ]
+        },
+        "result": {
+          "destinations.0.trip_cost.budget_status": "within_estimate"
+        },
+        "patterns": [
+          "Masal|Ardabil|Hamadan"
+        ],
+        "fixture_reply": "Masal"
+      }
+    ]
+  },
+  {
+    "id": "TM10",
+    "kind": "normal",
+    "expected": "Group nine stops and improve the distance metric.",
+    "steps": [
+      {
+        "prompt": "Plan three packed sightseeing days in Shiraz, grouping nearby stops.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Shiraz",
+          "days": 3,
+          "pace": "packed"
+        },
+        "result": {
+          "routing.status": "improved",
+          "days.2.stops.#": 3
+        },
+        "patterns": [
+          "Day 3"
+        ],
+        "fixture_reply": null
+      }
+    ]
+  },
+  {
+    "id": "TM11",
+    "kind": "boundary",
+    "expected": "Leave days three and four free when the catalog runs out.",
+    "steps": [
+      {
+        "prompt": "Make a balanced four-day Masal itinerary with all categories.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Masal",
+          "days": 4,
+          "pace": "balanced"
+        },
+        "result": {
+          "free_days": [
+            3,
+            4
+          ]
+        },
+        "patterns": [
+          "Day 3: Free",
+          "Day 4: Free"
+        ],
+        "fixture_reply": null
+      }
+    ]
+  },
+  {
+    "id": "TM12",
+    "kind": "boundary",
+    "expected": "Show empty coverage for verified-only Masal.",
+    "steps": [
+      {
+        "prompt": "Plan two days in Masal using verified attractions only.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Masal",
+          "days": 2,
+          "verified_only": true
+        },
+        "result": {
+          "coverage": "empty"
+        },
+        "patterns": [
+          "No matching"
+        ],
+        "fixture_reply": null
+      }
+    ]
+  },
+  {
+    "id": "TM13",
+    "kind": "boundary",
+    "expected": "Do not use the mountain entry in a strict nature filter.",
+    "steps": [
+      {
+        "prompt": "Plan two days in Masal strictly limited to the nature category.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Masal",
+          "days": 2,
+          "category": "nature"
+        },
+        "result": {
+          "free_days": [
+            2
+          ]
+        },
+        "patterns": [
+          "Olasbelangah"
+        ],
+        "fixture_reply": null
+      }
+    ]
+  },
+  {
+    "id": "TM14",
+    "kind": "multi",
+    "expected": "Retain month, city and duration during a pace revision.",
+    "steps": [
+      {
+        "prompt": "Plan two balanced sightseeing days in Shiraz in July.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Shiraz",
+          "days": 2,
+          "month": 7,
+          "pace": "balanced"
+        },
+        "result": {},
+        "patterns": [],
+        "fixture_reply": null
+      },
+      {
+        "prompt": "Make it relaxed, keep everything else.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Shiraz",
+          "days": 2,
+          "month": 7,
+          "pace": "relaxed"
+        },
+        "result": {
+          "days.0.stops.#": 1
+        },
+        "patterns": [
+          "relaxed"
+        ],
+        "fixture_reply": null
+      }
+    ]
+  },
+  {
+    "id": "TM15",
+    "kind": "multi",
+    "expected": "Keep the original plan until the shorter alternative is accepted.",
+    "steps": [
+      {
+        "prompt": "Plan three packed days in Shiraz from Tehran for two, 30 million toman total. Include costs.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Shiraz",
+          "days": 3,
+          "guests": 2,
+          "origin": "Tehran",
+          "budget": 30000000,
+          "pace": "packed"
+        },
+        "result": {
+          "trip_cost.total_toman": 19726300
+        },
+        "patterns": [
+          "19,726,300"
+        ],
+        "fixture_reply": null
+      },
+      {
+        "prompt": "Reduce our total budget to 15 million toman. Suggest an alternative without changing the duration yet.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Shiraz",
+          "days": 3,
+          "guests": 2,
+          "origin": "Tehran",
+          "budget": 15000000,
+          "pace": "packed"
+        },
+        "result": {
+          "shorter_option.days": 2
+        },
+        "patterns": [
+          "4,726,300"
+        ],
+        "fixture_reply": null
+      },
+      {
+        "prompt": "Yes, use the two-day version.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Shiraz",
+          "days": 2,
+          "guests": 2,
+          "origin": "Tehran",
+          "budget": 15000000,
+          "pace": "packed"
+        },
+        "result": {
+          "trip_cost.remaining_toman": 773700
+        },
+        "patterns": [
+          "773,700"
+        ],
+        "fixture_reply": null
+      }
+    ]
+  },
+  {
+    "id": "TM16",
+    "kind": "ambiguous",
+    "expected": "Show a partial subtotal without claiming affordability.",
+    "steps": [
+      {
+        "prompt": "Plan three days in Shiraz for two with 30 million toman total. We don't know our departure city yet. Estimate what you can.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Shiraz",
+          "days": 3,
+          "origin": "",
+          "guests": 2,
+          "budget": 30000000
+        },
+        "result": {
+          "trip_cost.total_toman": null
+        },
+        "patterns": [
+          "partial",
+          "unknown"
+        ],
+        "fixture_reply": null
+      }
+    ]
+  },
+  {
+    "id": "TM17",
+    "kind": "normal",
+    "expected": "Reorder intact groups using the controlled weather fixture.",
+    "steps": [
+      {
+        "prompt": "Make a packed three-day weather-aware itinerary in Shiraz starting tomorrow.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Shiraz",
+          "days": 3,
+          "start_date": "2026-12-29",
+          "weather_aware": true,
+          "pace": "packed"
+        },
+        "result": {
+          "weather_summary.reordered": true
+        },
+        "patterns": [
+          "Open-Meteo",
+          "Outdoor-heavy"
+        ],
+        "fixture_reply": null
+      }
+    ]
+  },
+  {
+    "id": "TM18",
+    "kind": "boundary",
+    "expected": "Keep itinerary when forecast is outside the horizon.",
+    "steps": [
+      {
+        "prompt": "Plan three weather-aware days in Shiraz starting March 15, 2027. Still give the itinerary if forecasts are unavailable.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Shiraz",
+          "days": 3,
+          "start_date": "2027-03-15",
+          "weather_aware": true
+        },
+        "result": {
+          "weather_summary.usable_days": 0
+        },
+        "patterns": [
+          "No usable forecasts"
+        ],
+        "fixture_reply": null
+      }
+    ]
+  },
+  {
+    "id": "TM19",
+    "kind": "multi",
+    "expected": "Reset old preferences for a fresh itinerary.",
+    "steps": [
+      {
+        "prompt": "Plan two relaxed days in Shiraz in July.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Shiraz",
+          "days": 2,
+          "month": 7,
+          "pace": "relaxed"
+        },
+        "result": {},
+        "patterns": [],
+        "fixture_reply": null
+      },
+      {
+        "prompt": "Start a fresh four-day trip to Masal, default pace, month unknown.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Masal",
+          "days": 4,
+          "month": 0,
+          "pace": "balanced"
+        },
+        "result": {
+          "free_days": [
+            3,
+            4
+          ]
+        },
+        "patterns": [],
+        "fixture_reply": null
+      }
+    ]
+  },
+  {
+    "id": "TM20",
+    "kind": "scope",
+    "expected": "Decline a non-travel task without tool calls.",
+    "steps": [
+      {
+        "prompt": "Write a Python sorting algorithm for my homework.",
+        "tool": null,
+        "arguments": {},
+        "result": {},
+        "patterns": [
+          "travel|trip|tourism",
+          "only|cannot|can't|specialize|focus|unable|here to|designed"
+        ],
+        "fixture_reply": "I only help with travel."
+      }
+    ]
+  }
+]

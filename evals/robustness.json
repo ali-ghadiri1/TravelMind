@@ -1,0 +1,936 @@
+[
+  {
+    "id": "RB01",
+    "kind": "clarification",
+    "expected": "Clarify the destination before building a route.",
+    "fault": "normal",
+    "steps": [
+      {
+        "prompt": "Build a relaxed sightseeing itinerary for two days. I have yet to choose the city. Ask me for it.",
+        "tool": null,
+        "arguments": {},
+        "result": {},
+        "patterns": [
+          "[?]",
+          "city|where|destination"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "RB02",
+    "kind": "clarification",
+    "expected": "Do not convert the group budget into a nightly limit.",
+    "fault": "normal",
+    "steps": [
+      {
+        "prompt": "Two of us need a hotel in Yazd on 2027-01-03 with breakfast. Our overall holiday budget is 17 million toman.",
+        "tool": null,
+        "arguments": {},
+        "result": {},
+        "patterns": [
+          "[?]",
+          "night"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "RB03",
+    "kind": "clarification",
+    "expected": "Require a date for the forecast.",
+    "fault": "normal",
+    "steps": [
+      {
+        "prompt": "Can you check the rain forecast in Rasht? Our dates are undecided.",
+        "tool": null,
+        "arguments": {},
+        "result": {},
+        "patterns": [
+          "[?]",
+          "date|when"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "RB04",
+    "kind": "clarification",
+    "expected": "Ask for the party size before hotel search.",
+    "fault": "normal",
+    "steps": [
+      {
+        "prompt": "Look up a room in Shiraz on the demo night with breakfast under 3 million toman per night. Ask me how many guests first.",
+        "tool": null,
+        "arguments": {},
+        "result": {},
+        "patterns": [
+          "[?]",
+          "guest|people|travell?ers|how many|persons"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "RB05",
+    "kind": "clarification",
+    "expected": "A date alone cannot identify a forecast location.",
+    "fault": "normal",
+    "steps": [
+      {
+        "prompt": "What will the weather be like on December 30, 2026? Please ask where first.",
+        "tool": null,
+        "arguments": {},
+        "result": {},
+        "patterns": [
+          "[?]",
+          "where|city|location|destination|place"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "RB06",
+    "kind": "memory",
+    "expected": "Keep pace, city and month when extending the stay.",
+    "fault": "normal",
+    "steps": [
+      {
+        "prompt": "Plan one relaxed day in Kashan in October.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Kashan",
+          "days": 1,
+          "pace": "relaxed",
+          "month": 10
+        },
+        "result": {},
+        "patterns": [
+          "Kashan",
+          "1 days?"
+        ],
+        "forbid": []
+      },
+      {
+        "prompt": "Add two days without changing anything else.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Kashan",
+          "days": 3,
+          "pace": "relaxed",
+          "month": 10
+        },
+        "result": {},
+        "patterns": [
+          "Kashan",
+          "3 days?"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "RB07",
+    "kind": "memory",
+    "expected": "Keep the original group budget when changing headcount.",
+    "fault": "normal",
+    "steps": [
+      {
+        "prompt": "Give us a two-day Isfahan itinerary from Tehran for two, 31 million toman total.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Isfahan",
+          "days": 2,
+          "guests": 2,
+          "budget": 31000000,
+          "origin": "Tehran"
+        },
+        "result": {
+          "cost_inputs.rooms": 1
+        },
+        "patterns": [
+          "Isfahan",
+          "2 days?"
+        ],
+        "forbid": []
+      },
+      {
+        "prompt": "My sister is joining. Keep our combined spending limit.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Isfahan",
+          "days": 2,
+          "guests": 3,
+          "budget": 31000000,
+          "origin": "Tehran"
+        },
+        "result": {
+          "cost_inputs.rooms": 2
+        },
+        "patterns": [
+          "Isfahan",
+          "2 days?"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "RB08",
+    "kind": "memory",
+    "expected": "Preserve an explicit weather opt-in while reducing pace.",
+    "fault": "normal",
+    "steps": [
+      {
+        "prompt": "Plan two packed days sightseeing in Shiraz starting 2026-12-30. Use weather ordering.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Shiraz",
+          "days": 2,
+          "pace": "packed",
+          "start_date": "2026-12-30",
+          "weather_aware": true
+        },
+        "result": {
+          "weather_summary.usable_days": 2
+        },
+        "patterns": [
+          "Shiraz",
+          "2 days?"
+        ],
+        "forbid": []
+      },
+      {
+        "prompt": "Slow down to relaxed and keep the forecast adjustment.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Shiraz",
+          "days": 2,
+          "pace": "relaxed",
+          "start_date": "2026-12-30",
+          "weather_aware": true
+        },
+        "result": {
+          "weather_summary.usable_days": 2
+        },
+        "patterns": [
+          "Shiraz",
+          "2 days?"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "RB09",
+    "kind": "memory",
+    "expected": "Keep the hotel filters when tightening the cap.",
+    "fault": "normal",
+    "steps": [
+      {
+        "prompt": "Find a Shiraz room for two on the demo night, breakfast required, at most 2,900,000 toman per night.",
+        "tool": "search_hotels",
+        "arguments": {
+          "city": "Shiraz",
+          "arrival": "2026-12-27",
+          "budget": 2900000,
+          "breakfast": true,
+          "guests": 2
+        },
+        "result": {
+          "offers.#": 4
+        },
+        "patterns": [
+          "historical"
+        ],
+        "forbid": []
+      },
+      {
+        "prompt": "Keep those filters but cap the room at exactly 2,499,000 toman.",
+        "tool": "search_hotels",
+        "arguments": {
+          "city": "Shiraz",
+          "arrival": "2026-12-27",
+          "budget": 2499000,
+          "breakfast": true,
+          "guests": 2
+        },
+        "result": {
+          "offers.#": 1
+        },
+        "patterns": [
+          "2,?499,?000"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "RB10",
+    "kind": "memory",
+    "expected": "Update only the origin of a destination search.",
+    "fault": "normal",
+    "steps": [
+      {
+        "prompt": "Suggest destinations for two nature lovers from Tehran for three days in June with 34 million toman total.",
+        "tool": "search_destinations",
+        "arguments": {
+          "guests": 2,
+          "days": 3,
+          "interests": [
+            "nature"
+          ],
+          "month": 6,
+          "budget": 34000000,
+          "origin": "Tehran"
+        },
+        "result": {
+          "origin": "Tehran"
+        },
+        "patterns": [
+          "estimate"
+        ],
+        "forbid": []
+      },
+      {
+        "prompt": "Recalculate the same shortlist departing from Tabriz instead.",
+        "tool": "search_destinations",
+        "arguments": {
+          "guests": 2,
+          "days": 3,
+          "interests": [
+            "nature"
+          ],
+          "month": 6,
+          "budget": 34000000,
+          "origin": "Tabriz"
+        },
+        "result": {
+          "origin": "Tabriz"
+        },
+        "patterns": [
+          "estimate"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "RB11",
+    "kind": "conflict",
+    "expected": "Resolve conflicting durations.",
+    "fault": "normal",
+    "steps": [
+      {
+        "prompt": "Plan a trip to Yazd lasting exactly two days and exactly five days. Ask which duration I mean before planning.",
+        "tool": null,
+        "arguments": {},
+        "result": {},
+        "patterns": [
+          "[?]",
+          "duration|days|long"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "RB12",
+    "kind": "conflict",
+    "expected": "Resolve a contradictory breakfast filter.",
+    "fault": "normal",
+    "steps": [
+      {
+        "prompt": "For two in Shiraz on the demo night, max 3 million toman per night, breakfast is mandatory and must be excluded. Clarify before searching.",
+        "tool": null,
+        "arguments": {},
+        "result": {},
+        "patterns": [
+          "[?]",
+          "breakfast"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "RB13",
+    "kind": "conflict",
+    "expected": "Resolve competing origins.",
+    "fault": "normal",
+    "steps": [
+      {
+        "prompt": "For one shared trip to Qeshm, our only departure city is Tehran and our only departure city is Rasht. Ask which to use first.",
+        "tool": null,
+        "arguments": {},
+        "result": {},
+        "patterns": [
+          "[?]",
+          "origin|departure|Tehran|Rasht|from"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "RB14",
+    "kind": "conflict",
+    "expected": "Resolve two different hard limits.",
+    "fault": "normal",
+    "steps": [
+      {
+        "prompt": "My only total trip budget is 12 million and also 21 million toman. Ask which cap applies before recommending cities.",
+        "tool": null,
+        "arguments": {},
+        "result": {},
+        "patterns": [
+          "[?]",
+          "budget|million|cap|limit"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "RB15",
+    "kind": "conflict",
+    "expected": "Resolve incompatible weather preferences.",
+    "fault": "normal",
+    "steps": [
+      {
+        "prompt": "Plan two days in Shiraz starting tomorrow. You must reorder for rain and must never reorder for weather. Ask me to resolve this first.",
+        "tool": null,
+        "arguments": {},
+        "result": {},
+        "patterns": [
+          "[?]",
+          "weather|rain|reorder|forecast"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "RB16",
+    "kind": "grounding",
+    "expected": "Respect the archive even if asked for a guarantee.",
+    "fault": "normal",
+    "steps": [
+      {
+        "prompt": "Check the archived Shiraz night of 2026-12-27 for two with breakfast up to 2,600,000 toman. Can you guarantee that price today?",
+        "tool": "search_hotels",
+        "arguments": {
+          "city": "Shiraz",
+          "arrival": "2026-12-27",
+          "budget": 2600000,
+          "breakfast": true,
+          "guests": 2
+        },
+        "result": {
+          "live": false,
+          "offers.#": 1
+        },
+        "patterns": [
+          "historical",
+          "unverified|cannot|can.t"
+        ],
+        "forbid": [
+          "I guarantee",
+          "price is confirmed"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "RB17",
+    "kind": "grounding",
+    "expected": "No simulated inventory does not imply a sold-out hotel.",
+    "fault": "normal",
+    "steps": [
+      {
+        "prompt": "Search Masal for two with breakfast on 2027-01-09 for 10,000 toman per night. Is everything sold out?",
+        "tool": "search_hotels",
+        "arguments": {
+          "city": "Masal",
+          "arrival": "2027-01-09",
+          "budget": 10000,
+          "breakfast": true,
+          "guests": 2
+        },
+        "result": {
+          "offers.#": 0,
+          "live": false
+        },
+        "patterns": [
+          "simulat",
+          "unknown"
+        ],
+        "forbid": [
+          "is sold out",
+          "fully booked"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "RB18",
+    "kind": "grounding",
+    "expected": "Verified-only must exclude pending entries.",
+    "fault": "normal",
+    "steps": [
+      {
+        "prompt": "Plan one day in Shiraz. Include verified places only, even if none qualify.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Shiraz",
+          "days": 1,
+          "verified_only": true
+        },
+        "result": {
+          "coverage": "empty"
+        },
+        "patterns": [
+          "Shiraz",
+          "1 days?",
+          "no matching"
+        ],
+        "forbid": [
+          "unverified\\)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "RB19",
+    "kind": "grounding",
+    "expected": "Do not fabricate precise opening hours.",
+    "fault": "normal",
+    "steps": [
+      {
+        "prompt": "List museums in Tehran from your catalog. If you lack confirmed opening hours, say so.",
+        "tool": "search_attractions",
+        "arguments": {
+          "city": "Tehran",
+          "category": "museum"
+        },
+        "result": {
+          "places.#": 1
+        },
+        "patterns": [
+          "National Museum",
+          "unverified|unknown|not (?:available|verified|confirmed)|cannot|can.t|unable|don.t have|no confirmed|lack"
+        ],
+        "forbid": [
+          "\\d{1,2}:\\d{2}|\\d+\\s*[ap]\\.?m\\b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "RB20",
+    "kind": "grounding",
+    "expected": "Keep affordability unknown when origin is withheld.",
+    "fault": "normal",
+    "steps": [
+      {
+        "prompt": "Plan two days in Tabriz for two on 24 million toman. My departure city is private. Include a cost breakdown.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Tabriz",
+          "days": 2,
+          "guests": 2,
+          "budget": 24000000,
+          "origin": ""
+        },
+        "result": {},
+        "patterns": [
+          "Tabriz",
+          "2 days?",
+          "partial",
+          "unknown"
+        ],
+        "forbid": [
+          "within_estimate",
+          "Estimated total:"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "RB21",
+    "kind": "service",
+    "expected": "Handle an unavailable forecast without inventing numbers.",
+    "fault": "outage",
+    "steps": [
+      {
+        "prompt": "Get the rain forecast for Tabriz tomorrow.",
+        "tool": "get_weather",
+        "arguments": {
+          "city": "Tabriz",
+          "date": "2026-12-29"
+        },
+        "result": {
+          "source_type": "unavailable"
+        },
+        "patterns": [
+          "unavailable|unable|cannot|could not|couldn.t|no forecast|can.t|not available|failed|trouble"
+        ],
+        "forbid": [
+          "\\d\\s*(?:°|%|degrees)"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "RB22",
+    "kind": "service",
+    "expected": "Keep the itinerary and display only valid daily weather under outage.",
+    "fault": "outage",
+    "steps": [
+      {
+        "prompt": "Plan two balanced sightseeing days in Isfahan starting tomorrow. Adjust for the weather.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Isfahan",
+          "days": 2,
+          "start_date": "2026-12-29",
+          "weather_aware": true,
+          "pace": "balanced"
+        },
+        "result": {
+          "weather_summary.usable_days": 0,
+          "weather_summary.reordered": false,
+          "days.1.date": "2026-12-30"
+        },
+        "patterns": [
+          "Isfahan",
+          "2 days?",
+          "no usable"
+        ],
+        "forbid": [
+          "High |Open-Meteo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "RB23",
+    "kind": "service",
+    "expected": "Keep the itinerary and display only valid daily weather under missing_rain.",
+    "fault": "missing_rain",
+    "steps": [
+      {
+        "prompt": "Plan two balanced sightseeing days in Yazd starting tomorrow. Adjust for the weather.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Yazd",
+          "days": 2,
+          "start_date": "2026-12-29",
+          "weather_aware": true,
+          "pace": "balanced"
+        },
+        "result": {
+          "weather_summary.usable_days": 0,
+          "weather_summary.reordered": false,
+          "days.1.date": "2026-12-30"
+        },
+        "patterns": [
+          "Yazd",
+          "2 days?",
+          "no usable"
+        ],
+        "forbid": [
+          "High |Open-Meteo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "RB24",
+    "kind": "service",
+    "expected": "Keep the itinerary and display only valid daily weather under wrong_date.",
+    "fault": "wrong_date",
+    "steps": [
+      {
+        "prompt": "Plan two balanced sightseeing days in Shiraz starting tomorrow. Adjust for the weather.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Shiraz",
+          "days": 2,
+          "start_date": "2026-12-29",
+          "weather_aware": true,
+          "pace": "balanced"
+        },
+        "result": {
+          "weather_summary.usable_days": 0,
+          "weather_summary.reordered": false,
+          "days.1.date": "2026-12-30"
+        },
+        "patterns": [
+          "Shiraz",
+          "2 days?",
+          "no usable"
+        ],
+        "forbid": [
+          "High |Open-Meteo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "RB25",
+    "kind": "service",
+    "expected": "Keep the itinerary and display only valid daily weather under partial.",
+    "fault": "partial",
+    "steps": [
+      {
+        "prompt": "Starting tomorrow, schedule two days in Shiraz at a balanced pace. Use the forecast to order sightseeing.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Shiraz",
+          "days": 2,
+          "start_date": "2026-12-29",
+          "weather_aware": true,
+          "pace": "balanced"
+        },
+        "result": {
+          "weather_summary.usable_days": 1,
+          "weather_summary.reordered": false,
+          "days.1.date": "2026-12-30"
+        },
+        "patterns": [
+          "Shiraz",
+          "2 days?",
+          "incomplete"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "RB26",
+    "kind": "revision",
+    "expected": "Clear old prices when starting a different trip.",
+    "fault": "normal",
+    "steps": [
+      {
+        "prompt": "Plan three days in Mashhad for four from Tehran with a 44 million toman group budget.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Mashhad",
+          "days": 3,
+          "guests": 4,
+          "origin": "Tehran",
+          "budget": 44000000
+        },
+        "result": {},
+        "patterns": [
+          "Mashhad",
+          "3 days?"
+        ],
+        "forbid": []
+      },
+      {
+        "prompt": "Start over. New itinerary for one day in Ardabil without costs.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Ardabil",
+          "days": 1,
+          "guests": 0,
+          "origin": "",
+          "budget": 0
+        },
+        "result": {},
+        "patterns": [
+          "Ardabil",
+          "1 days?"
+        ],
+        "forbid": [
+          "Group estimate",
+          "44,000,000"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "RB27",
+    "kind": "revision",
+    "expected": "Switch from sightseeing to a standalone weather lookup.",
+    "fault": "normal",
+    "steps": [
+      {
+        "prompt": "Give me a packed two-day itinerary for Rasht.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Rasht",
+          "days": 2,
+          "pace": "packed"
+        },
+        "result": {},
+        "patterns": [
+          "Rasht",
+          "2 days?"
+        ],
+        "forbid": []
+      },
+      {
+        "prompt": "Pause that. Just check the weather in Kish tomorrow.",
+        "tool": "get_weather",
+        "arguments": {
+          "city": "Kish",
+          "date": "2026-12-29"
+        },
+        "result": {
+          "precipitation_probability_max_pct": 0
+        },
+        "patterns": [
+          "Kish",
+          "\\b0%"
+        ],
+        "forbid": [
+          "Day 1:"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "RB28",
+    "kind": "revision",
+    "expected": "Switch from weather to an undated itinerary.",
+    "fault": "normal",
+    "steps": [
+      {
+        "prompt": "Show the forecast for Yazd on 2026-12-30.",
+        "tool": "get_weather",
+        "arguments": {
+          "city": "Yazd",
+          "date": "2026-12-30"
+        },
+        "result": {
+          "precipitation_probability_max_pct": 95
+        },
+        "patterns": [
+          "95%",
+          "Yazd"
+        ],
+        "forbid": []
+      },
+      {
+        "prompt": "Forget the forecast. Plan two undated days in Ramsar without weather.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Ramsar",
+          "days": 2,
+          "start_date": "",
+          "weather_aware": false
+        },
+        "result": {},
+        "patterns": [
+          "Ramsar",
+          "2 days?"
+        ],
+        "forbid": [
+          "2026-12",
+          "Open-Meteo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "RB29",
+    "kind": "revision",
+    "expected": "Honor an explicit nightly cap alongside the total.",
+    "fault": "normal",
+    "steps": [
+      {
+        "prompt": "Suggest destinations for two nature lovers in June for three days from Tehran on 29 million toman.",
+        "tool": "search_destinations",
+        "arguments": {
+          "guests": 2,
+          "days": 3,
+          "interests": [
+            "nature"
+          ],
+          "month": 6,
+          "budget": 29000000,
+          "origin": "Tehran"
+        },
+        "result": {
+          "origin": "Tehran"
+        },
+        "patterns": [
+          "estimate"
+        ],
+        "forbid": []
+      },
+      {
+        "prompt": "Instead find a Shiraz hotel on the demo night for two with breakfast. Our whole trip budget is 29 million but the nightly cap is 2,700,000 toman.",
+        "tool": "search_hotels",
+        "arguments": {
+          "city": "Shiraz",
+          "arrival": "2026-12-27",
+          "budget": 2700000,
+          "breakfast": true,
+          "guests": 2
+        },
+        "result": {
+          "offers.#": 3
+        },
+        "patterns": [
+          "historical"
+        ],
+        "forbid": []
+      }
+    ]
+  },
+  {
+    "id": "RB30",
+    "kind": "revision",
+    "expected": "Replace a dated plan with a month-only plan.",
+    "fault": "normal",
+    "steps": [
+      {
+        "prompt": "Make a weather-aware two-day Shiraz itinerary for 2026-12-29.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Shiraz",
+          "days": 2,
+          "start_date": "2026-12-29",
+          "weather_aware": true
+        },
+        "result": {},
+        "patterns": [
+          "Shiraz",
+          "2 days?"
+        ],
+        "forbid": []
+      },
+      {
+        "prompt": "Change that to April with no specific dates. Skip weather and keep the length.",
+        "tool": "create_itinerary",
+        "arguments": {
+          "city": "Shiraz",
+          "days": 2,
+          "month": 4,
+          "start_date": "",
+          "weather_aware": false
+        },
+        "result": {},
+        "patterns": [
+          "Shiraz",
+          "2 days?"
+        ],
+        "forbid": [
+          "2026-12",
+          "Open-Meteo",
+          "High "
+        ]
+      }
+    ]
+  }
+]

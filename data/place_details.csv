@@ -1,0 +1,52 @@
+city,name,category,latitude,longitude,visit_duration_min,opening_hours,estimated_fee_toman,best_months,difficulty,source_url,verification_status,source_note
+ardabil,Sabalan,mountain,38.266944,47.836944,,,,,,https://www.wikidata.org/wiki/Q1364168,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+ardabil,Sheikh Safi al-Din Shrine,history,38.248611,48.291389,,,,,,https://www.wikidata.org/wiki/Q4243,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+ardabil,Shorabil Lake,nature,38.213333,48.282778,,,,,,https://www.wikidata.org/wiki/Q3539715,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+chabahar,Lipar Lagoon,nature,25.254193,60.829595,,,,,,https://www.wikidata.org/wiki/Q5937364,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+chabahar,Martian Mountains,nature,,,,,,,,,pending,Mountain range without a selected viewpoint. Coordinates withheld pending review.
+chabahar,Tis Village,history,25.356944,60.620833,,,,,,https://www.wikidata.org/wiki/Q5556931,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+hamadan,Alisadr Cave,nature,35.301611,48.303881,,,,,,https://www.wikidata.org/wiki/Q4724513,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+hamadan,Avicenna Mausoleum,history,34.791528,48.513167,,,,,,https://www.wikidata.org/wiki/Q5952145,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+hamadan,Ganjnameh,history,34.762361,48.437194,,,,,,https://www.wikidata.org/wiki/Q426225,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+isfahan,Chehel Sotoun,garden,32.657361,51.671806,,,,,,https://www.wikidata.org/wiki/Q16566,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+isfahan,Naqsh-e Jahan Square,history,32.658222,51.677333,,,,,,https://www.wikidata.org/wiki/Q4519,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+isfahan,Si-o-se-pol,architecture,32.644869,51.667589,,,,,,https://www.wikidata.org/wiki/Q667674,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+kashan,Fin Garden,garden,33.946278,51.372611,,,,,,https://www.wikidata.org/wiki/Q1415856,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+kashan,Sultan Amir Ahmad Bathhouse,history,33.975203,51.441061,,,,,,https://www.wikidata.org/wiki/Q290344,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+kashan,Tabatabaei House,architecture,33.974722,51.439167,,,,,,https://www.wikidata.org/wiki/Q3196072,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+kish,Greek Ship,history,26.526111,53.908056,,,,,,https://www.wikidata.org/wiki/Q5601887,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+kish,Harireh Ancient City,history,,,,,,,,,pending,Conflicting locations for the archaeological site. Coordinates withheld pending review.
+kish,Marjan Beach,nature,,,,,,,,,pending,Beach access point unresolved. Coordinates withheld pending review.
+masal,Masal highlands,mountain,,,,,,,,,pending,Regional label without a single location. Coordinates withheld pending review.
+masal,Olasbelangah,nature,,,,,,,,,pending,Village identity and coordinates require review. Coordinates withheld pending review.
+mashhad,Imam Reza Shrine,religious,36.287972,59.615694,,,,,,https://www.wikidata.org/wiki/Q1791841,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+mashhad,Kooh Sangi,nature,36.282500,59.558611,,,,,,https://www.wikidata.org/wiki/Q109316759,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+mashhad,Tomb of Ferdowsi,history,36.486139,59.517556,,,,,,https://www.wikidata.org/wiki/Q5959602,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+qeshm,Chahkooh Canyon,nature,,,,,,,,,pending,Canyon reference point unresolved. Coordinates withheld pending review.
+qeshm,Hara Forest,nature,,,,,,,,,pending,Multiple points for a large mangrove area. Coordinates withheld pending review.
+qeshm,Stars Valley,nature,26.870278,56.123611,,,,,,https://www.wikidata.org/wiki/Q25102356,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+ramsar,Dalkhani Forest,nature,,,,,,,,,pending,No specific forest access point selected. Coordinates withheld pending review.
+ramsar,Javaher Deh,nature,36.855561,50.474439,,,,,,https://www.wikidata.org/wiki/Q5956656,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+ramsar,Ramsar Palace Museum,museum,36.903611,50.654167,,,,,,https://www.wikidata.org/wiki/Q15078644,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+rasht,Gilan Rural Heritage Museum,museum,37.129139,49.647694,,,,,,https://www.wikidata.org/wiki/Q5876234,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+rasht,Rasht Municipality Square,architecture,37.279333,49.584639,,,,,,https://www.wikidata.org/wiki/Q5895776,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+rasht,Saravan Forest Park,nature,,,,,,,,,pending,Park reference point unresolved. Coordinates withheld pending review.
+shiraz,آرامگاه حافظ,poetry,29.625806,52.558444,,,,,,https://www.wikidata.org/wiki/Q129479,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+shiraz,ارگ کریم‌خان,history,29.617389,52.544611,,,,,,https://www.wikidata.org/wiki/Q206220,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+shiraz,باغ ارم,garden,29.635833,52.525556,,,,,,https://www.wikidata.org/wiki/Q127963,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+shiraz,باغ نارنجستان قوام,garden,29.607839,52.552569,,,,,,https://www.wikidata.org/wiki/Q210171,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+shiraz,حمام وکیل,history,29.614722,52.545000,,,,,,https://www.wikidata.org/wiki/Q2091148,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+shiraz,خانه زینت‌الملک,history,29.607889,52.552000,,,,,,https://www.wikidata.org/wiki/Q5953299,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+shiraz,دروازه قرآن,history,29.635619,52.561850,,,,,,https://www.wikidata.org/wiki/Q2482977,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+shiraz,مسجد نصیرالملک,architecture,29.608556,52.548472,,,,,,https://www.wikidata.org/wiki/Q1962312,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+shiraz,مسجد وکیل,architecture,29.614167,52.545278,,,,,,https://www.wikidata.org/wiki/Q1831907,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+shiraz,موزه پارس,museum,29.616028,52.544972,,,,,,https://www.wikidata.org/wiki/Q846317,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+tabriz,Blue Mosque,architecture,38.073589,46.301081,,,,,,https://www.wikidata.org/wiki/Q1519733,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+tabriz,El Goli,garden,38.025278,46.365556,,,,,,https://www.wikidata.org/wiki/Q4810167,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+tabriz,Tabriz Historic Bazaar,history,38.080833,46.292222,,,,,,https://www.wikidata.org/wiki/Q4399,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+tehran,Darband,mountain,,,,,,,,,pending,District and trailhead coordinates differ. Coordinates withheld pending review.
+tehran,Golestan Palace,history,35.679722,51.420278,,,,,,https://www.wikidata.org/wiki/Q210610,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+tehran,National Museum of Iran,museum,35.687039,51.414611,,,,,,https://www.wikidata.org/wiki/Q1631008,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+yazd,Amir Chakhmaq Complex,architecture,31.893673,54.369575,,,,,,https://www.wikidata.org/wiki/Q5957873,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+yazd,Dowlat Abad Garden,garden,31.902778,54.352500,,,,,,https://www.wikidata.org/wiki/Q6559265,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
+yazd,Jameh Mosque of Yazd,history,31.901389,54.368611,,,,,,https://www.wikidata.org/wiki/Q1454816,pending,"Wikidata P625 (CC0), 2026-12-28. Representative point only. Entrance and visit details unverified."
