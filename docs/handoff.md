@@ -1,4 +1,4 @@
-# Engineering handoff · 0.15.0
+# Engineering handoff · 1.0.0
 
 ## Request walkthrough
 
@@ -27,7 +27,7 @@ The judge agreed with 24 synthetic calibration labels. J15 ambiguously treats a 
 
 The release fixes the direct RB12 contradiction locally and preserves an explicit origin opt-out across Gradio turns. Changes to reason diagnostics distinguish missing, wrong type, blank and oversized explanations. The judge asks for a shorter reason and retains the 400-character validation cap. The exact causes of the two historical invalid replies are unknown. No historical judgment was rewritten.
 
-The release was checked with Python 3.12.16 on 227 offline tests, 20 scripted TM cases, 22 GX tool contracts, 30 RB scenarios with 40 turns and 27 locally rendered answers, and 24 calibration inputs. Automated checks exercise Gradio's response function separately from its visual UI. Earlier model runs are historical. The revised build has no fresh paid model score. Before claiming a live improvement rerun all three agent suites with the same model, frozen calendar and scenario definitions. Use distinct names such as tm015, gx015 and rb015. Record failures and keep run artifacts private.
+The release was checked with Python 3.12.16 on 227 offline tests, 20 scripted TM cases, 22 GX tool contracts, 30 RB scenarios with 40 turns and 27 locally rendered answers, and 24 calibration inputs. Automated checks exercise Gradio's response function separately from its visual UI. Earlier model runs are historical. The revised build has no fresh paid model score. Before claiming a live improvement rerun all three agent suites with the same model, frozen calendar and scenario definitions. Use distinct names such as tm_v1, gx_v1 and rb_v1. Record failures and keep run artifacts private.
 
 ## Remaining risks
 
@@ -35,4 +35,10 @@ Explicit English patterns can miss paraphrases or negation. A negative breakfast
 
 ## Delivery
 
-The project runs from source. Use `python scripts/build_submission.py` to generate a versioned archive in dist from the reviewed manifest. It verifies source hashes, rejects modified files and excludes unlisted additions. Do not send the working directory. Re-review the manifest when changing the submission.
+The repository and submission use one source tree. Run the tests on the intended commit. After tagging it and confirming that the tag points to that commit, export from the repository root.
+
+```bash
+git archive --format=zip --prefix=TravelMind/ -o ../TravelMind-v1.0.0.zip v1.0.0
+```
+
+The archive contains the tagged files. Local changes, untracked data and Git history stay out. Review tracked files before tagging because ignore rules cannot exclude a file that has already been committed. Keep the ZIP outside the repository.

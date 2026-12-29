@@ -48,7 +48,7 @@ The UI resets with **New trip**. The CLI keeps an in-memory database for the ses
 ## Reproduce the offline checks
 
 ```bash
-python scripts/evaluate.py --run release015
+python scripts/evaluate.py --run offline_v1
 python scripts/generalization.py
 python scripts/robustness.py
 python scripts/semantic_judge.py
@@ -62,4 +62,4 @@ The first command uses scripted model replies. The next three check contracts or
 
 The catalog covers 15 cities. Only 41 of 51 attraction records have sourced reference coordinates. The planner groups stops by straight-line distance when possible. Check road access, hours and travel times separately. Sparse matches can leave free days. The Shiraz hotel archive covers 27–28 December 2026. Other dates use simulated inventory where supported. No offer confirms availability. Costs are synthetic group estimates in toman. The live forecast window covers today through day 15 inclusive. The evaluation clock is fixed to 28 December 2026.
 
-Use python chat.py --trace only with synthetic input. Full messages, tool data and session state can be saved locally. Keep .env, traces, raw evaluation logs and databases out of submissions. The legacy travel.py command is a separate Persian snapshot browser.
+Use python chat.py --trace only with synthetic input. Full messages, tool data and session state can be saved locally. Keep .env, traces, raw evaluation logs and databases out of submissions.

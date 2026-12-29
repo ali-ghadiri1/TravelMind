@@ -29,7 +29,7 @@ class Session:
         if self.path is None:
             return self.agent.reply(text)
         self.turn += 1
-        record = dict(session=self.path.stem, turn=self.turn, schema_version=2, version="0.15.0",
+        record = dict(session=self.path.stem, turn=self.turn, schema_version=2, version="1.0.0",
                       state_before=self.snapshot(),
                       timestamp=datetime.now(timezone.utc).isoformat(),
                       model=self.agent.client.model, user=text, answer=None, error=None)

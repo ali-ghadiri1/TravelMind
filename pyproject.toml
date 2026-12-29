@@ -1,6 +1,6 @@
 [project]
 name = "travelmind"
-version = "0.15.0"
+version = "1.0.0"
 description = "English travel planner for Iran with local tools and offline evaluation"
 requires-python = ">=3.12"
 dependencies = ["python-dotenv>=1.0,<2"]
