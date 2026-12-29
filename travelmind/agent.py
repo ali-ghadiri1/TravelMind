@@ -1,6 +1,6 @@
 """Conversational prototype with allowlisted, read-only tools."""
 import json
-from .turn_policy import clarification, pricing_policy
+from .turn_policy import clarification, pricing_policy, outside_scope
 import re
 from .weather_output import condition, render, CREDIT
 from datetime import date, timedelta
@@ -319,6 +319,8 @@ class Agent:
         self.attempts = 0
         self.events = []
         turn = [{"role": "user", "content": text}]
+        if outside_scope(text):
+            return "I only help with travel planning in Iran. I can suggest destinations or build an itinerary."
         question = clarification(text)
         if question:
             turn.append(dict(role="assistant", content=question))

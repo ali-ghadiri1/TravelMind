@@ -47,3 +47,25 @@ def pricing_policy(text, changes):
     if FRESH.search(text) and NO_PRICE.search(text):
         return dict(changes, new_trip=True, guests=0, origin="", budget=0)
     return changes
+
+
+# High-confidence English programming requests only. Leave travel and mixed
+# prompts to the existing agent, including hotel sorting and conference trips.
+_CODE_REQUEST = re.compile(
+    r"\b(?:write|implement|debug|fix|generate|explain|create|build|solve|show me)\b"
+    r"[^.!?]{0,90}\b(?:algorithms?|pseudocode|source code|"
+    r"(?:python|java|javascript|typescript|ruby|rust|sql)\s+"
+    r"(?:program|code|function|script|class|query|assignment|homework)|"
+    r"(?:programming|coding) (?:assignment|homework|exercise)|"
+    r"(?:merge|bubble|quick|insertion|selection) ?sort)\b", re.I)
+_TRAVEL_CONTEXT = re.compile(
+    r"\b(?:travell?ing|travel|trips?|flights?|hotels?|rooms?|accommodation|"
+    r"itinerar(?:y|ies)|tourism|tourists?|destinations?|sightseeing|weather|"
+    r"forecast|attractions?|bookings?|journey|visits?|visiting|lodging|"
+    r"museum|airport|tickets?|train|stays?|tours?|hostels?|restaurants?)\b", re.I)
+
+
+def outside_scope(text):
+    """Recognize standalone coding requests without matching a case ID or exact prompt."""
+    normalized = " ".join(text.split())
+    return bool(_CODE_REQUEST.search(normalized) and not _TRAVEL_CONTEXT.search(normalized))

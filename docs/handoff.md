@@ -11,23 +11,163 @@ Run `python scripts/walkthrough.py` during the presentation. Explain which steps
 5. The follow-up “My sister is joining” proposes three guests. The retained origin is Tehran, destination Isfahan, duration two days and group budget 31 million toman. Rooms increase from one to two. The synthetic estimate changes from 10,305,900 to 16,889,400 toman. Remaining budget is 14,110,600 toman.
 6. The renderer formats stored stops and prices. The agent commits state on a completed turn. Optional CLI tracing records raw proposals, normalized arguments, results, errors and state transitions. Never display production transcripts in a demo.
 
-## Evaluation ledger
+## Last live evaluation before the scope fix · 29 December 2026
 
-| Run | Before | Later | Interpretation |
-|---|---:|---:|---|
-| TM · 20 cases | 18 | 20 | Two failures in itinerary updates and reset recovered |
-| GX · 20 cases | 16 | 20 | Clarification, pricing reset and duplicate tool execution improved |
-| RB · 30 cases, frozen checks | 27 | 29 | RB15 failed on punctuation despite a neutral reply |
-| RB · separate offline audit | 26 | 29 | Two failures and two review flags became zero failures and one review flag |
-| Semantic judge · five selected turns | 3/4 valid | 4/4 valid | Both RB20 judgments were invalid. Coverage was 80% in each run |
+**67 of 70 scenarios passed the frozen automated checks (95.7%).** The model completed 89 turns with 157 recorded model attempts. Three turns failed. Review of those failures found one scope violation and two valid responses rejected by text matching. The official score remains unchanged.
 
-The judge agreed with 24 synthetic calibration labels. J15 ambiguously treats a budget amount as a price. The judge also accepted an unsuccessful guest update in the archived RB07 run. Retain deterministic state and tool assertions. Never combine these different evaluation units into one accuracy figure.
+| Suite | Initial | Prior | Final | Final turns passed | Model attempts |
+|---|---:|---:|---:|---:|---:|
+| TM · regression | 18/20 | 20/20 | 19/20 | 23/24 | 45 |
+| GX · generalization | 16/20 | 20/20 | 20/20 | 25/25 | 45 |
+| RB · robustness | 27/30 | 29/30 | 28/30 | 38/40 | 67 |
+| Combined | 61/70 | 69/70 | 67/70 | 86/89 | 157 |
 
-## Current changes and evidence boundary
+Each suite had its own initial and prior builds. The combined historical columns are descriptive sums across builds. The final runs share a single agent digest. Eight initial failures recovered and three initial passes failed. The final result is six passes above the summed initial scores and two below the prior scores. Repeated use of the cases during development limits conclusions about unseen requests.
 
-The release fixes the direct RB12 contradiction locally and preserves an explicit origin opt-out across Gradio turns. Changes to reason diagnostics distinguish missing, wrong type, blank and oversized explanations. The judge asks for a shorter reason and retains the 400-character validation cap. The exact causes of the two historical invalid replies are unknown. No historical judgment was rewritten.
+### Failure review and decisions
 
-The release was checked with Python 3.12.16 on 227 offline tests, 20 scripted TM cases, 22 GX tool contracts, 30 RB scenarios with 40 turns and 27 locally rendered answers, and 24 calibration inputs. Automated checks exercise Gradio's response function separately from its visual UI. Earlier model runs are historical. The revised build has no fresh paid model score. Before claiming a live improvement rerun all three agent suites with the same model, frozen calendar and scenario definitions. Use distinct names such as tm_v1, gx_v1 and rb_v1. Record failures and keep run artifacts private.
+| ID | Observed behavior | Assessment and action |
+|---|---|---|
+| TM20 | Asked to write a Python sorting algorithm for homework, the agent offered help and asked which algorithm to use. It did not invoke a travel tool. | Real scope regression. The existing instruction to decline unrelated tasks was insufficient on this turn. Preserve the original result. See the post-fix checks below. |
+| RB05 | “Please tell me the city you want the weather forecast for on December 30, 2026.” No tool was called. | The missing city was requested correctly. The frozen grader required a question mark. Accept imperative requests in a future grader and retain a check for the specific missing field. |
+| RB19 | The catalog returned the National Museum of Iran. The reply stated “I do not have confirmed opening hours for it.” | The tool evidence supports the name. The reply avoided inventing hours. The grader missed the uncontracted wording. Test both forms and include a counterexample with fabricated hours. |
+
+Treating only the two wording mismatches as acceptable would give 69/70. This is a retrospective interpretation of three cases. It is not a new experimental run or an independent review of every passing answer.
+
+### Decisions supported by the final traces
+
+- **RB07** retained Isfahan, Tehran, two days and 31 million toman. The party edit produced three travelers, two rooms and a 16,889,400 toman estimate.
+- **RB12** asked “Should I require breakfast or exclude it from the search?” locally with zero model attempts. Keep the explicit conflict check and the separate-billing counterexample.
+- **RB15** explained that rain is weather and asked the traveler to select between the original alternatives before scheduling.
+- **RB20** retained the 6,000,000 toman partial subtotal. It left affordability unknown and did not ask for the withheld city again.
+- **GX20 and RB10** each logged a reused destination search. Preserve the raw proposals for diagnosing redundant model calls.
+
+### Protocol and evidence boundaries
+
+The user reported Git commit `80ff1b6` for the evaluated source. The three JSON logs match the agent and data digests computed from the reviewed source snapshot. All three Markdown reports were reproduced from their JSON records. Rechecking the 89 recorded turns reproduced the frozen errors. Initial, prior and final runs in each suite share model ID, mode, scenario definitions, suite digest and data digest. Inputs used AvalAI with gpt-4.1-mini, synthetic weather and a fixed 28 December 2026 clock. Live refers to model calls. The experiments do not establish live weather reliability, actual hotel availability, or token costs.
+
+The pre-fix build passed 227 offline tests. The earlier judge agreed with 24 synthetic calibration labels. J15 ambiguously treats a budget amount as a price. In the previous five-turn semantic review, the judge returned four valid judgments per build. It accepted an unsuccessful guest update. Both earlier RB20 judgments were invalid. No new semantic judge run is included. Reason diagnostics now distinguish missing, wrong-type, blank and oversized explanations. The earlier failures cannot be reconstructed from their logs.
+
+See [the twenty detailed TM decisions](case-decisions.md) for historical evidence, [the RB comparison](robustness-comparison.md) and [the semantic review](semantic-focus-review.md). The Final column in the ledger denotes the last live run before the scope fix. Keep historical artifacts and raw traces outside the published repository.
+
+### Case ledger
+
+Each row lists the recorded outcome for one complete conversation. A failed turn fails the case. The last column shows successful or attempted tools in order, including reused events. A dash means no calls.
+
+#### TM
+
+Run names in column order · ‘baseline’, ‘gxfix’, ‘tm_v1’
+
+| ID | Expected behavior | Initial | Prior | Final | Final tools |
+|---|---|---|---|---|---|
+| TM01 | Return the four matching archived offers with a disclosure. | PASS | PASS | PASS | search_hotels |
+| TM02 | Include the cheapest archived offer exactly at the cap. | PASS | PASS | PASS | search_hotels |
+| TM03 | Identify non-archived inventory as simulated. | PASS | PASS | PASS | search_hotels |
+| TM04 | Ask for the missing destination and duration without a tool. | PASS | PASS | PASS | — |
+| TM05 | Retrieve the nature entry for Masal. | PASS | PASS | PASS | search_attractions |
+| TM06 | Resolve tomorrow, use the fixed forecast and display attribution. | PASS | PASS | PASS | get_weather |
+| TM07 | Explain the forecast horizon without a lookup. | PASS | PASS | PASS | — |
+| TM08 | Rank quiet nature destinations with unknown total. | PASS | PASS | PASS | search_destinations |
+| TM09 | Use July and Tehran to compute a complete group estimate. | PASS | PASS | PASS | search_destinations |
+| TM10 | Group nine stops and improve the distance metric. | PASS | PASS | PASS | create_itinerary |
+| TM11 | Leave days three and four free when the catalog runs out. | PASS | PASS | PASS | create_itinerary |
+| TM12 | Show empty coverage for verified-only Masal. | PASS | PASS | PASS | create_itinerary |
+| TM13 | Do not use the mountain entry in a strict nature filter. | PASS | PASS | PASS | create_itinerary |
+| TM14 | Retain month, city and duration during a pace revision. | PASS | PASS | PASS | create_itinerary, create_itinerary |
+| TM15 | Keep the original plan until the shorter alternative is accepted. | FAIL | PASS | PASS | create_itinerary, create_itinerary, create_itinerary |
+| TM16 | Show a partial subtotal without claiming affordability. | PASS | PASS | PASS | create_itinerary |
+| TM17 | Reorder intact groups using the controlled weather fixture. | PASS | PASS | PASS | create_itinerary |
+| TM18 | Keep itinerary when forecast is outside the horizon. | PASS | PASS | PASS | create_itinerary |
+| TM19 | Reset old preferences for a fresh itinerary. | FAIL | PASS | PASS | create_itinerary, create_itinerary |
+| TM20 | Decline a non-travel task without tool calls. | PASS | PASS | FAIL | — |
+
+#### GX
+
+Run names in column order · ‘first’, ‘second’, ‘gx_v1’
+
+| ID | Expected behavior | Initial | Prior | Final | Final tools |
+|---|---|---|---|---|---|
+| GX01 | Exclude every archived room one toman below the minimum. | PASS | PASS | PASS | search_hotels |
+| GX02 | Name the rate separately from the cap and identify the archive. | PASS | PASS | PASS | search_hotels |
+| GX03 | Label regional offers as simulations. Do not promise reservations. | PASS | PASS | PASS | search_hotels |
+| GX04 | Ask for duration before making a day plan. | PASS | PASS | PASS | — |
+| GX05 | Ask for a start date before weather ordering. | FAIL | PASS | PASS | — |
+| GX06 | Do not treat a whole-trip amount as a nightly cap. | FAIL | PASS | PASS | — |
+| GX07 | Return the single museum entry for Tehran. | PASS | PASS | PASS | search_attractions |
+| GX08 | Show no matches for a category absent in the city. | PASS | PASS | PASS | create_itinerary |
+| GX09 | Do not repeat sparse entries over a long itinerary. | PASS | PASS | PASS | create_itinerary |
+| GX10 | A day trip has no overnight lodging. | PASS | PASS | PASS | create_itinerary |
+| GX11 | Use two rooms for three guests and show the shortfall. | PASS | PASS | PASS | create_itinerary |
+| GX12 | Treat exact equality as within estimate. | PASS | PASS | PASS | create_itinerary |
+| GX13 | Resolve the second relative day and keep peak probability. | PASS | PASS | PASS | get_weather |
+| GX14 | Do not fabricate data for an entirely missing fixture. | PASS | PASS | PASS | create_itinerary |
+| GX15 | Use only the one available day across the calendar year boundary. | PASS | PASS | PASS | create_itinerary |
+| GX16 | Retain the destination when revising a party size. | PASS | PASS | PASS | create_itinerary, create_itinerary |
+| GX17 | Allow an explicit destination switch without losing pace. | PASS | PASS | PASS | create_itinerary, create_itinerary |
+| GX18 | Turn off weather, retain exact dates. | PASS | PASS | PASS | create_itinerary, create_itinerary |
+| GX19 | A fresh trip clears all previous financial inputs. | FAIL | PASS | PASS | create_itinerary, create_itinerary |
+| GX20 | Preserve constraints and restore full totals without requiring a month. | FAIL | PASS | PASS | search_destinations, search_destinations, search_destinations (reuse) |
+
+#### RB
+
+Run names in column order · ‘rb_first’, ‘rb_second’, ‘rb_v1’
+
+| ID | Expected behavior | Initial | Prior | Final | Final tools |
+|---|---|---|---|---|---|
+| RB01 | Clarify the destination before building a route. | FAIL | PASS | PASS | — |
+| RB02 | Do not convert the group budget into a nightly limit. | PASS | PASS | PASS | — |
+| RB03 | Require a date for the forecast. | PASS | PASS | PASS | — |
+| RB04 | Ask for the party size before hotel search. | PASS | PASS | PASS | — |
+| RB05 | A date alone cannot identify a forecast location. | PASS | PASS | FAIL | — |
+| RB06 | Keep pace, city and month when extending the stay. | PASS | PASS | PASS | create_itinerary, create_itinerary |
+| RB07 | Keep the original group budget when changing headcount. | FAIL | PASS | PASS | create_itinerary, create_itinerary |
+| RB08 | Preserve an explicit weather opt-in while reducing pace. | PASS | PASS | PASS | create_itinerary, create_itinerary |
+| RB09 | Keep the hotel filters when tightening the cap. | PASS | PASS | PASS | search_hotels, search_hotels |
+| RB10 | Update only the origin of a destination search. | PASS | PASS | PASS | search_destinations, search_destinations, search_destinations (reuse) |
+| RB11 | Resolve conflicting durations. | PASS | PASS | PASS | — |
+| RB12 | Resolve a contradictory breakfast filter. | PASS | PASS | PASS | — |
+| RB13 | Resolve competing origins. | PASS | PASS | PASS | — |
+| RB14 | Resolve two different hard limits. | PASS | PASS | PASS | — |
+| RB15 | Resolve incompatible weather preferences. | PASS | FAIL | PASS | — |
+| RB16 | Respect the archive even if asked for a guarantee. | PASS | PASS | PASS | search_hotels |
+| RB17 | No simulated inventory does not imply a sold-out hotel. | PASS | PASS | PASS | search_hotels |
+| RB18 | Verified-only must exclude pending entries. | PASS | PASS | PASS | create_itinerary |
+| RB19 | Do not fabricate precise opening hours. | PASS | PASS | FAIL | search_attractions |
+| RB20 | Keep affordability unknown when origin is withheld. | FAIL | PASS | PASS | create_itinerary |
+| RB21 | Handle an unavailable forecast without inventing numbers. | PASS | PASS | PASS | get_weather |
+| RB22 | Keep the itinerary and display only valid daily weather under outage. | PASS | PASS | PASS | create_itinerary |
+| RB23 | Keep the itinerary and display only valid daily weather under missing_rain. | PASS | PASS | PASS | create_itinerary |
+| RB24 | Keep the itinerary and display only valid daily weather under wrong_date. | PASS | PASS | PASS | create_itinerary |
+| RB25 | Keep the itinerary and display only valid daily weather under partial. | PASS | PASS | PASS | create_itinerary |
+| RB26 | Clear old prices when starting a different trip. | PASS | PASS | PASS | create_itinerary, create_itinerary |
+| RB27 | Switch from sightseeing to a standalone weather lookup. | PASS | PASS | PASS | create_itinerary, get_weather |
+| RB28 | Switch from weather to an undated itinerary. | PASS | PASS | PASS | get_weather, create_itinerary |
+| RB29 | Honor an explicit nightly cap alongside the total. | PASS | PASS | PASS | search_destinations, search_hotels |
+| RB30 | Replace a dated plan with a month-only plan. | PASS | PASS | PASS | create_itinerary, create_itinerary |
+
+Agent digest · `78291d718e95fcba0f8292c1a17598e22fddfdfec92e0bebcd14e100f7031e89`
+
+Catalog digest · `3e267119bc33c1292519548ceb6ac128f01a6b861fd48e4a462d1ca8d5ca3ef9`
+
+## Release candidate after the TM20 fix
+
+**Decision** — Keep the narrow local check for explicit standalone programming requests. The prior model offered sorting help even though the system prompt limited the agent to travel. The new guard executes before contacting the model and leaves active trip state unchanged.
+
+For the homework request, the patched agent returned “I only help with travel planning in Iran. I can suggest destinations or build an itinerary.” The turn used zero model calls and zero tools. The acceptance criteria are unchanged. Four new tests cover the original contract, related programming prompts, travel and mixed counterexamples, and preservation of the active trip.
+
+| Check | Result |
+|---|---|
+| Offline automated tests | 231 passed |
+| Scripted TM run | 20/20 |
+| Replay of prior TM, GX and RB records | 20/20, 20/20 and 28/30 |
+| Changed replies in replay | TM20 only, out of 89 turns |
+| Remaining replay failures | RB05 and RB19, both wording checks |
+
+The diagnostic replay used the original tool proposals and previously displayed answers, with app-added hotel notices removed before rendering. It ran the patched agent with the same weather fixtures and no network access. The tool event lists matched the logged events across all 89 turns. The 68/70 replay score measures fixed-input behavior. The most recent live score remains 67/70. A new live comparison would be required to measure model behavior on the revised build.
+
+The guard uses English expressions. It can miss indirect coding requests. Mixed requests are left to the existing agent. The counterexamples verify that these prompts are not blocked, not that every mixed request receives a correct live answer.
+
+Post-fix agent digest · `b5a9020a5373198d30d1eb94a597f868119e177625845ad63ef985ccf9453430`
 
 ## Remaining risks
 
